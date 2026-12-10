@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d19">
+<title>Thet Paing Recap Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="glow glow-a"></div><div class="glow glow-b"></div>
+<div id="toast" class="toast"></div>
+<main id="app">
+  <section id="authView" class="auth-wrap hidden">
+    <div class="brand-mark">▶</div><div class="eyebrow">AI MOVIE RECAP WORKSPACE</div>
+    <h1>Thet Paing <span>Recap</span></h1><p class="muted center">ကိုယ်ပိုင် AI Movie Recap Studio မှ ကြိုဆိုပါတယ်။</p>
+    <div class="panel auth-panel">
+      <div class="tabs"><button id="loginTab" class="tab active">Login</button><button id="registerTab" class="tab">Register</button></div>
+      <form id="authForm">
+        <label id="nameLabel" class="hidden">အမည်<input id="name" autocomplete="name" placeholder="သင့်အမည်"></label>
+        <label>Email<input id="email" type="email" autocomplete="username" required placeholder="name@example.com"></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" required minlength="8" placeholder="အနည်းဆုံး ၈ လုံး"></label>
+        <button class="btn primary full" type="submit" id="authSubmit">Login ဝင်မယ်</button>
+      </form><p class="tiny muted">အကောင့်ဖွင့်ခြင်းဖြင့် အသုံးပြုသူစည်းမျဉ်းများကို လိုက်နာရန် သဘောတူသည်ဟု ယူဆပါသည်။</p>
+    </div>
+  </section>
+
+  <section id="studioView" class="hidden">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark small">▶</div><div><b>Thet Paing <span>Recap</span></b><small>AI RECAP STUDIO</small></div></div>
+      <div class="top-actions"><span id="userPill" class="user-pill"></span><button id="logoutBtn" class="btn ghost">ထွက်မယ်</button></div>
+    </header>
+    <div class="layout">
+      <aside class="sidebar panel">
+        <div class="side-label">WORKSPACE</div>
+        <button class="nav active" data-page="translate">✦ <span>AI ဘာသာပြန်</span></button>
+        <button class="nav" data-page="history">◷ <span>မှတ်တမ်းများ</span></button>
+        <button id="adminNav" class="nav hidden" data-page="admin">⚙ <span>Admin Settings</span></button>
+        <div class="side-bottom"><div class="status-dot"></div><span>Studio Connected</span></div>
+      </aside>
+      <section class="content">
+        <div id="translatePage" class="page">
+          <div class="page-heading"><div><div class="eyebrow">YOUR CREATIVE WORKSPACE</div><h2>Movie Recap <span>Translator</span></h2><p class="muted">ဇာတ်ညွှန်းကို ထည့်ပြီး မြန်မာအသံထွက်ဟန်ဖြင့် ဘာသာပြန်ပါ။</p></div><span class="model-tag">✧ Gemini AI</span></div>
+          <div class="panel editor">
+            <div class="editor-top"><div><b>ဇာတ်ညွှန်းထည့်ရန်</b><p class="tiny muted">စာသားကို ကူးထည့်ပြီး ဘာသာပြန်နိုင်ပါတယ်။</p></div><div class="select-wrap"><select id="style"><option value="recap">Movie Recap Narration</option><option value="dialogue">Character Dialogue</option></select></div></div>
+            <label class="field-label">ခေါင်းစဉ်<input id="title" placeholder="ဥပမာ - The Mysterious Healer"></label>
+            <textarea id="sourceText" placeholder="English movie recap script ကို ဒီနေရာမှာ ထည့်ပါ..." rows="12"></textarea>
+            <div class="editor-footer"><span id="charCount" class="tiny muted">0 / 30,000</span><button id="translateBtn" class="btn primary">✦ ဘာသာပြန်မယ်</button></div>
+          </div>
+          <div id="resultPanel" class="panel result-panel hidden"><div class="result-head"><div><b>မြန်မာဘာသာပြန်ရလဒ်</b><p class="tiny muted">AI generated result</p></div><div class="result-actions"><button id="copyBtn" class="btn ghost">ကူးယူမယ်</button><button id="downloadBtn" class="btn ghost">TXT သိမ်းမယ်</button></div></div><pre id="resultText"></pre></div>
+        </div>
+        <div id="historyPage" class="page hidden"><div class="page-heading"><div><div class="eyebrow">SAVED WORK</div><h2>မှတ်တမ်းများ</h2><p class="muted">သင့်ဘာသာပြန်ထားတဲ့ ဇာတ်ညွှန်းများ။</p></div></div><div id="historyList" class="panel list-panel"></div></div>
+        <div id="adminPage" class="page hidden">
+          <div class="page-heading"><div><div class="eyebrow">CONTROL CENTER</div><h2>Admin <span>Settings</span></h2><p class="muted">API Key နှင့် အသုံးပြုသူများကို စီမံပါ။</p></div></div>
+          <div class="panel admin-card"><h3>Gemini API Key</h3><p class="muted tiny">Key ကို Server တွင် AES-256-GCM ဖြင့် encrypt လုပ်သိမ်းဆည်းသည်။ User များထံ မပြသပါ။</p><div class="key-row"><input id="apiKey" type="password" placeholder="Gemini API Key ထည့်ပါ"><button id="saveKeyBtn" class="btn primary">သိမ်းမယ်</button></div><div id="keyStatus" class="tiny muted"></div><p class="tiny muted">Gemini API Key ကို Google AI Studio မှ ရယူပါ။ မိမိယုံကြည်ရသောနေရာတွင်သာ ထည့်သွင်းပါ။</p></div>
+          <div class="panel admin-card"><div class="row-between"><h3>အသုံးပြုသူများ</h3><button id="refreshUsers" class="btn ghost">Refresh</button></div><div id="usersList"></div></div>
+        </div>
+      </section>
+    </div>
+    <footer>© 2026 Thet Paing Recap Studio <span>Built for creators</span></footer>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body></html>
